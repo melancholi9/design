@@ -1,0 +1,76 @@
+# =========================================================
+# industries/law-office/profile.yaml — 士業 プロファイル
+# （司法書士・行政書士・税理士など。サンプルは司法書士事務所）
+# =========================================================
+id: law-office
+name: 士業（司法書士・行政書士・税理士など）
+version: 1
+status: pilot
+
+# ---- 戦略 ----
+positioning: 「どこに頼めばいいかわからない」層の最初の相談先。堅実さと敷居の低さを両立する。
+tone_words: [堅実, 誠実, 専門性, 端正]
+target: 相続・登記・会社設立などの手続きに直面した個人・小規模事業者
+kpi: [無料相談の予約数, 電話問い合わせ数]
+
+# ---- トークン上書き（overrides.cssと一致させること） ----
+tokens:
+  color-primary: "#2b4c7e"        # ネイビー＝堅実・信頼
+  color-primary-strong: "#1a3050"
+  color-primary-soft: "#e8eef6"
+  color-accent: "#a16207"         # 金茶。CTAに品位ある強調
+  color-on-accent: "#ffffff"
+  color-surface: "#f4f6f9"
+  color-text-muted: "#5b6b80"     # surfaceとの4.5:1確保（checklist.md 1参照）
+  color-footer-bg: "#16293f"
+  font-heading: '"Hiragino Mincho ProN", "Yu Mincho", "BIZ UDPMincho", "MS PMincho", serif'
+  radius-sm: "2px"                # 直線的・端正な印象のため角丸を絞る
+  radius-md: "4px"
+  radius-lg: "8px"
+  radius-full: "6px"              # ボタンも角形に
+
+typography:
+  note: 見出しのみ明朝（font-heading上書き）。本文はゴシックのまま可読性を優先。
+
+# ---- セクション構成 ----
+sections:
+  - id: header
+    cta: 無料相談
+  - id: hero
+    variant: centered  # メディアなし・中央寄せ。メッセージで信頼をつくる
+    headline_pattern: 「手続き名の列挙＋最初の相談先」を一文で。不安の代弁から入る
+    cta_primary: 無料相談を予約する
+    cta_secondary: 電話で相談する（tel:リンク）
+  - id: features
+    as: 取扱業務
+    items: [相続・遺言, 会社設立・企業法務, 不動産登記]
+  - id: features
+    as: ご相談の流れ
+    variant: steps
+    note: 「無料相談→見積り・依頼→完了報告」の3ステップ。費用がいつ確定するかを明示する
+  - id: proof
+    as: 解決事例
+    variant: A
+    note: 事例は「状況→対応→結果・期間」の順で具体的に。守秘義務に配慮し属性はぼかす
+  - id: pricing
+    as: 料金表
+    variant: list
+    note: 「〜」表記でも概算を必ず出す。実費（登録免許税等）が別である旨を注記
+  - id: proof
+    as: 代表者紹介
+    variant: B
+    note: 資格・登録番号・経歴を明記。顔写真は信頼の要（サンプルはプレースホルダ）
+  - id: faq
+    items_hint: [相談だけでも可か, 費用の支払タイミング, 土日・オンライン対応, 必要書類]
+  - id: cta
+    as: 無料相談バンド
+  - id: footer
+
+# ---- 写真・コピーの指針 ----
+photo_guidelines: 事務所・書類・スーツの人物など「仕事の現場」。彩度低め・寒色寄りで端正に。
+dos:
+  - 資格名・登録番号・所属会をフッターか代表紹介に必ず記載
+  - 料金の目安と「実費別」を明示（後出し感をなくす）
+donts:
+  - 「絶対」「100%」等の断定（士業広告規制・信頼性の両面で不可）
+  - 過度にカジュアルなトーン（敷居は下げても軽くはしない）

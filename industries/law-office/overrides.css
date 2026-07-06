@@ -1,0 +1,20 @@
+/* =========================================================
+   industries/law-office/overrides.css — 士業
+   トークン上書きのみ。セレクタへの直接スタイルは禁止（CLAUDE.md）。
+   仕様の根拠は profile.yaml の tokens: と一致させること。
+   ========================================================= */
+:root {
+  --color-primary: #2b4c7e;
+  --color-primary-strong: #1a3050;
+  --color-primary-soft: #e8eef6;
+  --color-accent: #a16207;
+  --color-on-accent: #ffffff;
+  --color-surface: #f4f6f9;
+  --color-text-muted: #5b6b80;
+  --color-footer-bg: #16293f;
+  --font-heading: "Hiragino Mincho ProN", "Yu Mincho", "BIZ UDPMincho", "MS PMincho", serif;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 6px;
+}

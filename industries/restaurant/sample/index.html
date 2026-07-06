@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>炭火割烹 灯り | ◯◯駅徒歩3分・カウンター割烹</title>
+<meta name="description" content="◯◯の炭火割烹。毎朝仕入れる旬の魚と野菜を、備長炭と出汁で。カウンター8席・個室1室。ご予約承ります。">
+<link rel="stylesheet" href="../../../tokens/base.css">
+<link rel="stylesheet" href="../../../templates/base/style.css">
+<link rel="stylesheet" href="../overrides.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header" data-section="header">
+  <div class="container site-header__inner">
+    <a class="site-header__logo" href="#">炭火割烹 灯り</a>
+    <nav class="site-header__nav" aria-label="グローバルナビゲーション">
+      <ul>
+        <li><a href="#features">こだわり</a></li>
+        <li><a href="#menu">お品書き</a></li>
+        <li><a href="#owner">店主・店内</a></li>
+        <li><a href="#access">アクセス</a></li>
+      </ul>
+    </nav>
+    <a class="button button--primary site-header__cta" href="#cta">席を予約</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- hero: overlay バリアント。実案件では style="--hero-image:url(...)" で料理写真を差す -->
+  <section class="hero hero--overlay" data-section="hero">
+    <div class="container hero__inner">
+      <div class="hero__body">
+        <h1 class="hero__title">炭の香りと、旬の一皿。</h1>
+        <p class="hero__lead">毎朝仕入れる魚と野菜を、紀州備長炭と出汁で。カウンター8席と個室1室の、小さな割烹です。</p>
+        <div class="hero__actions">
+          <a class="button button--primary button--large" href="#cta">席を予約する</a>
+          <a class="button button--secondary button--large" href="tel:0300000000">電話をかける</a>
+        </div>
+        <p class="hero__note">17:00〜23:00（L.O. 22:00）／ 日曜・第2月曜 定休</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section features" id="features" data-section="features">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__kicker">KODAWARI</p>
+        <h2 class="section-head__title">三つのこだわり</h2>
+      </header>
+      <div class="features__grid">
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">炭</div>
+          <h3 class="feature-card__title">紀州備長炭</h3>
+          <p class="feature-card__text">開店前に毎日おこす備長炭。強い遠火で皮目は香ばしく、身はしっとりと焼き上げます。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">旬</div>
+          <h3 class="feature-card__title">毎朝の仕入れ</h3>
+          <p class="feature-card__text">市場で店主が目利きした魚と、契約農家の野菜。お品書きは仕入れで毎日変わります。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">酒</div>
+          <h3 class="feature-card__title">日本酒二十種</h3>
+          <p class="feature-card__text">料理に合わせて選べる日本酒を常時二十種。半合からお試しいただけます。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- features: menu バリアント（お品書き） -->
+  <section class="section section--alt" id="menu" data-section="features">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__kicker">MENU</p>
+        <h2 class="section-head__title">お品書き</h2>
+        <p class="section-head__lead">仕入れにより内容が変わります。価格はすべて税込です。</p>
+      </header>
+      <ul class="menu-list">
+        <li class="menu-list__group" role="presentation">コース（要予約）</li>
+        <li class="menu-list__item">
+          <span class="menu-list__name">おまかせコース 全八品<small>本日の炭火焼き・お椀・食事まで</small></span>
+          <span class="menu-list__leader"></span>
+          <span class="menu-list__price">¥8,800</span>
+        </li>
+        <li class="menu-list__item">
+          <span class="menu-list__name">より抜きコース 全六品</span>
+          <span class="menu-list__leader"></span>
+          <span class="menu-list__price">¥6,600</span>
+        </li>
+        <li class="menu-list__group" role="presentation">アラカルト</li>
+        <li class="menu-list__item">
+          <span class="menu-list__name">本日の炭火焼き<small>仕入れの魚を一尾で</small></span>
+          <span class="menu-list__leader"></span>
+          <span class="menu-list__price">¥1,650〜</span>
+        </li>
+        <li class="menu-list__item">
+          <span class="menu-list__name">お造り五種盛り</span>
+          <span class="menu-list__leader"></span>
+          <span class="menu-list__price">¥1,980</span>
+        </li>
+        <li class="menu-list__item">
+          <span class="menu-list__name">出汁巻き玉子</span>
+          <span class="menu-list__leader"></span>
+          <span class="menu-list__price">¥880</span>
+        </li>
+        <li class="menu-list__item">
+          <span class="menu-list__name">季節の炊き込みご飯<small>お椀・香の物付き</small></span>
+          <span class="menu-list__leader"></span>
+          <span class="menu-list__price">¥1,210</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- proof: バリアントB（店主・店内紹介） -->
+  <section class="section proof" id="owner" data-section="proof">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__kicker">OWNER</p>
+        <h2 class="section-head__title">店主・店内のご案内</h2>
+      </header>
+      <div class="proof__inner">
+        <div class="profile-card">
+          <div class="media-placeholder media-placeholder--portrait" role="img" aria-label="店主の写真">店主写真 3:4</div>
+          <div>
+            <p class="profile-card__role">店主</p>
+            <p class="profile-card__name">明石 蒼</p>
+            <p class="profile-card__bio">京都の割烹で十二年修業ののち、2019年に当店を開きました。目の前で焼き上がる音と香りまで、料理のうちだと思っています。カウンター越しに、今日の一番をお出しします。</p>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure><div class="media-placeholder media-placeholder--wide" role="img" aria-label="カウンター席">カウンター</div><figcaption>焼き場の見えるカウンター8席</figcaption></figure>
+          <figure><div class="media-placeholder media-placeholder--wide" role="img" aria-label="個室">個室</div><figcaption>4〜6名様の掘りごたつ個室</figcaption></figure>
+          <figure><div class="media-placeholder media-placeholder--wide" role="img" aria-label="炭火の焼き場">焼き場</div><figcaption>紀州備長炭の焼き場</figcaption></figure>
+          <figure><div class="media-placeholder media-placeholder--wide" role="img" aria-label="酒器と日本酒">酒器</div><figcaption>店主が選ぶ日本酒二十種</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt access" id="access" data-section="access">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-head__kicker">ACCESS</p>
+        <h2 class="section-head__title">営業時間・アクセス</h2>
+      </header>
+      <div class="access__inner">
+        <div>
+          <div class="table-scroll">
+          <table class="hours-table">
+            <caption class="visually-hidden">営業時間</caption>
+            <thead>
+              <tr><th scope="col">営業時間</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">17:00〜23:00</th><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>−</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p class="access__note">L.O. 22:00 ／ 定休日: 日曜・第2月曜（祝日の場合は営業、翌日休）</p>
+        </div>
+        <div>
+          <dl class="info-list">
+            <div><dt>所在地</dt><dd>〒000-0000 ◯◯県◯◯市◯◯町 2-3-4 1F</dd></div>
+            <div><dt>アクセス</dt><dd>◯◯線「◯◯駅」北口 徒歩3分</dd></div>
+            <div><dt>電話</dt><dd><a href="tel:0300000000">03-0000-0000</a>（営業時間内）</dd></div>
+            <div><dt>席数</dt><dd>カウンター8席・個室1室（4〜6名）</dd></div>
+          </dl>
+          <div class="media-placeholder media-placeholder--wide access__map" role="img" aria-label="地図">地図 16:9</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" id="cta" data-section="cta">
+    <div class="container">
+      <h2 class="cta-band__title">今宵の席を、ご用意します。</h2>
+      <p class="cta-band__lead">当日のご予約はお電話が確実です。個室は一週間前までのご予約をおすすめします。</p>
+      <div class="cta-band__actions">
+        <a class="button button--primary button--large" href="#">席を予約する</a>
+        <a class="button button--secondary button--large" href="tel:0300000000">03-0000-0000</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" data-section="footer">
+  <div class="container site-footer__inner">
+    <div>
+      <p class="site-footer__logo">炭火割烹 灯り</p>
+      <p>〒000-0000 ◯◯県◯◯市◯◯町 2-3-4 1F<br>03-0000-0000（17:00〜23:00）</p>
+    </div>
+    <nav class="site-footer__nav" aria-label="フッターナビゲーション">
+      <ul>
+        <li><a href="#menu">お品書き</a></li>
+        <li><a href="#owner">店主・店内</a></li>
+        <li><a href="#access">アクセス</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer__nav" aria-label="サイトポリシー">
+      <ul>
+        <li><a href="#">プライバシーポリシー</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="site-footer__copyright container">© 2026 炭火割烹 灯り</p>
+</footer>
+
+</body>
+</html>

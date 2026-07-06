@@ -42,6 +42,7 @@
 
 ```html
 <ul class="menu-list">
+  <li class="menu-list__group" role="presentation">グループ見出し（コース／アラカルト等・任意）</li>
   <li class="menu-list__item">
     <span class="menu-list__name">品名<small>ひとこと説明（任意）</small></span>
     <span class="menu-list__leader"></span>

@@ -1,0 +1,76 @@
+# =========================================================
+# industries/restaurant/profile.yaml — 飲食店 プロファイル
+# （サンプルは炭火割烹。カフェ・洋食等は配色・写真指針を差し替え）
+# =========================================================
+id: restaurant
+name: 飲食店
+version: 1
+status: pilot
+
+# ---- 戦略 ----
+positioning: 「今夜どこで食べるか」を決める瞬間に、香り・温度が伝わる第一印象で選ばれる。
+tone_words: [情緒, 食欲, 臨場感, 和モダン]
+target: 記念日・接待・週末の外食先を探す30〜60代
+kpi: [席予約数, 電話タップ数, 地図タップ数]
+
+# ---- トークン上書き（overrides.cssと一致させること）----
+# 初のダークテーマ業種。strongは「bgに対して高コントラスト」＝明るい色を入れる
+# （templates/base/variants.md「ダークテーマの業種の注意」参照）
+tokens:
+  color-bg: "#1c1917"             # 墨色。写真と料理を主役にする地
+  color-surface: "#292420"
+  color-text: "#f5f5f4"
+  color-text-muted: "#b3aaa1"
+  color-border: "#44403c"
+  color-primary: "#d99a4e"        # 金茶。価格・キッカー・リンク
+  color-primary-strong: "#ecc389" # ダークテーマのためstrongは明るく（ロゴ・強調）
+  color-primary-soft: "#3a2d1c"   # アイコン地・グラデーションの暗ティント
+  color-accent: "#b3402e"         # 朱。予約CTA
+  color-on-accent: "#ffffff"
+  color-on-primary: "#291103"     # 金茶の上は濃色文字
+  color-footer-bg: "#141210"
+  color-scrim: "rgb(12 10 8 / 62%)"  # 写真の上の暗幕は既定より濃く
+  font-heading: '"Hiragino Mincho ProN", "Yu Mincho", "BIZ UDPMincho", "MS PMincho", serif'
+  radius-lg: "12px"
+  radius-full: "8px"              # ボタンは和モダンの角形寄り
+
+typography:
+  note: 見出しは明朝で情緒を、本文はゴシックで可読性を。
+
+# ---- セクション構成 ----
+sections:
+  - id: header
+    cta: 席を予約
+  - id: hero
+    variant: overlay  # 料理写真全面＋暗幕。写真は --hero-image で差す
+    headline_pattern: 香り・温度が伝わる短いフレーズ（体言止め可）。説明しすぎない
+    cta_primary: 席を予約する
+    cta_secondary: 電話をかける（tel:リンク）
+    note: 営業時間・定休日・L.O.をヒーロー内に明記
+  - id: features
+    as: こだわり
+    items: [炭火, 旬の仕入れ, 酒]
+  - id: features
+    as: お品書き
+    variant: menu
+    note: コース／アラカルトをグループ見出しで分ける。価格は税込表記
+  - id: proof
+    as: 店主・店内紹介
+    variant: B
+    note: 店主の人柄と席の雰囲気（カウンター・個室）を伝える
+  - id: access
+    as: 営業時間・アクセス
+    note: L.O.と定休日を明示。地図・電話はタップ可能に
+  - id: cta
+    as: 予約バンド
+  - id: footer
+# faq・pricingは使わない（メニューが料金を兼ねる）
+
+# ---- 写真・コピーの指針 ----
+photo_guidelines: 暗めの環境光＋料理に一点の温かい光。湯気・炭火・手元の所作。彩度は上げすぎない。
+dos:
+  - 予約CTAを常時到達可能に（ヘッダー固定＋最終バンド）
+  - 価格は税込で明記（不安を残さない）
+donts:
+  - 白背景・高彩度のポップな配色（業態の空気を壊す）
+  - 撮影素材のない料理名の羅列（写真が用意できる品を優先）

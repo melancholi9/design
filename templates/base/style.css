@@ -22,6 +22,7 @@ body {
 h1, h2, h3, p, ul, dl, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
 img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; } /* リンク色はトークンで統制（UA既定の青を無効化） */
 
 /* ---------- ユーティリティ ---------- */
 .container {
@@ -281,6 +282,14 @@ img { max-width: 100%; height: auto; display: block; }
   margin-inline: auto;
   display: grid;
   gap: var(--space-5);
+}
+
+.menu-list__group {
+  margin-block: var(--space-8) calc(-1 * var(--space-1));
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-align: center;
 }
 
 .menu-list__item {
@@ -664,7 +673,7 @@ img { max-width: 100%; height: auto; display: block; }
 .site-footer {
   padding-block: var(--space-12) var(--space-6);
   background: var(--color-footer-bg);
-  color: var(--color-on-primary);
+  color: var(--color-on-dark); /* on-primaryはダークテーマで濃色になるため不可 */
   font-size: var(--text-sm);
 }
 

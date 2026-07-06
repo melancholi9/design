@@ -1,0 +1,23 @@
+/* =========================================================
+   industries/restaurant/overrides.css — 飲食店（ダークテーマ）
+   トークン上書きのみ。セレクタへの直接スタイルは禁止（CLAUDE.md）。
+   仕様の根拠は profile.yaml の tokens: と一致させること。
+   ========================================================= */
+:root {
+  --color-bg: #1c1917;
+  --color-surface: #292420;
+  --color-text: #f5f5f4;
+  --color-text-muted: #b3aaa1;
+  --color-border: #44403c;
+  --color-primary: #d99a4e;
+  --color-primary-strong: #ecc389; /* ダークテーマ: strong=明るい色（variants.md参照） */
+  --color-primary-soft: #3a2d1c;
+  --color-accent: #b3402e;
+  --color-on-accent: #ffffff;
+  --color-on-primary: #291103;
+  --color-footer-bg: #141210;
+  --color-scrim: rgb(12 10 8 / 62%);
+  --font-heading: "Hiragino Mincho ProN", "Yu Mincho", "BIZ UDPMincho", "MS PMincho", serif;
+  --radius-lg: 12px;
+  --radius-full: 8px;
+}

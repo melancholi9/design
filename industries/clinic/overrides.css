@@ -10,6 +10,7 @@
   --color-accent: #f97316;
   --color-on-accent: #431407;
   --color-surface: #f0fafb;
+  --color-text-muted: #5c6b81; /* surfaceがベースより暗いため4.5:1確保で1段濃く */
   --color-footer-bg: #134e5e;
   --radius-md: 12px;
   --radius-lg: 20px;

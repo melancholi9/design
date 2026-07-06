@@ -1,0 +1,67 @@
+# =========================================================
+# industries/beauty-salon/profile.yaml — 美容サロン プロファイル
+# （サンプルはヘアサロン。ネイル・エステはメニューと写真指針を差し替え）
+# =========================================================
+id: beauty-salon
+name: 美容サロン
+version: 1
+status: pilot
+
+# ---- 戦略 ----
+positioning: 「自分に合う担当者を探している」層に、仕上がりと居心地の良さを先に見せて選ばれる。
+tone_words: [上質, 透明感, くつろぎ, 華美すぎない]
+target: 20〜40代女性。SNSで検索し、雰囲気と料金で比較検討する層
+kpi: [WEB予約数, 指名予約率]
+
+# ---- トークン上書き（overrides.cssと一致させること）----
+tokens:
+  color-primary: "#a04e5c"        # 落ち着いたローズ＝上質・華美すぎない
+  color-primary-strong: "#7c3944"
+  color-primary-soft: "#f6e8ea"
+  color-accent: "#a04e5c"         # CTAもブランド色で統一（暖色の追加は華美になる）
+  color-on-accent: "#ffffff"
+  color-surface: "#faf5f3"        # 暖かみのあるオフホワイト
+  color-text-muted: "#5f6b7a"     # surfaceとの4.5:1確保（checklist.md 1参照）
+  color-border: "#eddfda"
+  color-footer-bg: "#4a3238"
+  section-py: "clamp(4rem, 9vw, 7rem)"  # 余白を広めにして「くつろぎ」を演出
+
+typography:
+  note: 書体はゴシックのまま、余白と淡い配色で上質さを出す。
+
+# ---- セクション構成 ----
+sections:
+  - id: header
+    cta: WEB予約
+  - id: hero
+    variant: split  # 仕上がり写真を主役にした2カラム
+    headline_pattern: 「なりたい状態」を顧客の言葉で。技術名から始めない
+    cta_primary: WEB予約はこちら
+    cta_secondary: LINEで相談する
+  - id: features
+    as: サロンの特徴
+    items: [カウンセリング, 髪質改善, 半個室]
+  - id: features
+    as: メニュー・料金
+    variant: menu
+    note: 価格は税込。「〜」を使う場合は条件を注記する
+  - id: proof
+    as: スタイリスト紹介
+    variant: B
+    note: 指名予約につながる要。得意スタイル・SNSを明記（サンプルはプレースホルダ）
+  - id: access
+    as: 営業時間・アクセス
+  - id: faq
+    items_hint: [施術時間の目安, 子ども連れ可否, 当日予約, 支払い方法]
+  - id: cta
+    as: WEB予約バンド
+  - id: footer
+
+# ---- 写真・コピーの指針 ----
+photo_guidelines: 自然光・白とベージュ基調。仕上がりの質感が分かる寄りのカット＋店内の引きのカット。
+dos:
+  - スタイリストの人となり（得意・趣味のひとこと）を必ず載せる
+  - メニューは「所要時間」も併記（比較検討の決め手になる）
+donts:
+  - ビフォーアフターの過度な加工（期待値との乖離はクレームの元）
+  - 派手な原色・過密なレイアウト（トーンを壊す）

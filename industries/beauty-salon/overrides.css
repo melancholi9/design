@@ -1,0 +1,17 @@
+/* =========================================================
+   industries/beauty-salon/overrides.css — 美容サロン
+   トークン上書きのみ。セレクタへの直接スタイルは禁止（CLAUDE.md）。
+   仕様の根拠は profile.yaml の tokens: と一致させること。
+   ========================================================= */
+:root {
+  --color-primary: #a04e5c;
+  --color-primary-strong: #7c3944;
+  --color-primary-soft: #f6e8ea;
+  --color-accent: #a04e5c;
+  --color-on-accent: #ffffff;
+  --color-surface: #faf5f3;
+  --color-text-muted: #5f6b7a;
+  --color-border: #eddfda;
+  --color-footer-bg: #4a3238;
+  --section-py: clamp(4rem, 9vw, 7rem);
+}

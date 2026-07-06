@@ -66,10 +66,26 @@ design/
 
 ## 検証方法（スクリーンショット）
 
+768px / 1280px は直接撮影できる:
+
 ```bash
 /opt/pw-browsers/chromium --headless=new --disable-gpu --no-sandbox \
-  --screenshot=/tmp/shot.png --window-size=375,2600 \
+  --screenshot=/tmp/shot.png --window-size=1280,4000 \
   "file://$PWD/industries/clinic/sample/index.html"
 ```
 
-`--window-size` を `768,2600` / `1280,2600` に変えて3幅とも確認する。
+**⚠️ 375pxの罠**: ヘッドレスChromiumはウィンドウ幅の最小値が500pxのため、
+`--window-size=375,...` は実際には500pxでレイアウトされ、スクリーンショットだけが
+375pxに切り取られる（＝偽の横はみ出しに見える）。375pxの検証は幅375のiframeに
+対象ページを埋めたハーネス経由で撮影する:
+
+```bash
+cat > /tmp/frame375.html <<EOF
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<style>body{margin:0}iframe{border:0;display:block}</style></head>
+<body><iframe src="file://$PWD/industries/clinic/sample/index.html"
+  width="375" height="4600"></iframe></body></html>
+EOF
+/opt/pw-browsers/chromium --headless=new --disable-gpu --no-sandbox \
+  --screenshot=/tmp/shot-375.png --window-size=500,4600 "file:///tmp/frame375.html"
+```

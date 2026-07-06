@@ -17,21 +17,29 @@
 ```
 design/
 ├── CLAUDE.md              # このファイル（設計の憲法）
+├── README.md              # 利用ガイド
 ├── docs/
-│   └── requirements.md    # 要件定義（業種リスト・品質基準の唯一の情報源）
+│   ├── requirements.md    # 要件定義（業種リスト・品質基準の唯一の情報源）
+│   └── checklist.md       # 品質チェックリスト（検証の必須項目）
 ├── tokens/
 │   ├── base.css           # 共通トークン（CSSカスタムプロパティ）
 │   └── schema.json        # トークンの機械可読マニフェスト（上書き可否・役割）
 ├── templates/
 │   └── base/
 │       ├── index.html     # 全セクションを含む業種非依存テンプレート
-│       └── style.css      # トークンだけを参照するセクションスタイル
-└── industries/
-    └── <業種id>/
-        ├── profile.yaml   # 業種仕様（唯一の仕様書）
-        ├── overrides.css  # トークン上書き【のみ】
-        └── sample/
-            └── index.html # profile.yaml から組んだ検証用サンプル
+│       ├── style.css      # トークンだけを参照するセクションスタイル
+│       └── variants.md    # セクションバリアントの唯一のカタログ
+├── industries/
+│   └── <業種id>/
+│       ├── profile.yaml   # 業種仕様（唯一の仕様書）
+│       ├── overrides.css  # トークン上書き【のみ】
+│       └── sample/
+│           └── index.html # profile.yaml から組んだ検証用サンプル
+├── scripts/
+│   ├── shots.sh           # 3幅スクリーンショット（375pxはiframeハーネス）
+│   └── contrast.py        # WCAGコントラスト比の計算・判定
+├── .claude/skills/new-hp/ # スターター生成スキル（/new-hp）
+└── sites/                 # /new-hp の生成先（フォーマット集の管理対象外）
 ```
 
 ## 命名規則
@@ -48,6 +56,9 @@ design/
   バリアントの不足なので、`templates/base/` を拡張してから使う。
 - `profile.yaml` が業種の唯一の仕様。`sample/` はそこから組んだ検証用ページであり、
   仕様とサンプルが食い違ったら profile.yaml が正。
+- セクションのバリアントは `templates/base/variants.md` にある名前だけを使う。
+- ダークテーマ業種はニュートラル系トークンの上書きで実現する。その際
+  `--color-primary-strong` は「bgに対して高コントラスト」＝明るい色を入れる（variants.md参照）。
 - ブレークポイントは規約で固定: **768px（タブレット）/ 900px（2カラム化）/ 1280px（最大）**。
   CSS変数はメディアクエリに使えないため、この数値をハードコードしてよい。
 
@@ -55,9 +66,11 @@ design/
 
 1. `docs/requirements.md` の対象業種表に行を追加し、要件（トーン・セクション構成・CTA・KPI）を書く
 2. `industries/<id>/profile.yaml` を作成（`industries/clinic/profile.yaml` をコピーして編集）
-3. `industries/<id>/overrides.css` にトークン上書きを定義
-4. `industries/<id>/sample/index.html` を組む（ベーステンプレートのセクションを取捨選択して充填）
-5. 下記の検証方法で 375 / 768 / 1280px の3幅を確認する
+3. `industries/<id>/overrides.css` にトークン上書きを定義。配色は先に
+   `scripts/contrast.py` で `docs/checklist.md` セクション1の全ペアを確認する
+4. `industries/<id>/sample/index.html` を組む（セクション・バリアントは
+   `templates/base/variants.md` から選択して充填）
+5. `docs/checklist.md` の全項目で検証する（3幅撮影は `scripts/shots.sh`）
 
 ## 品質基準
 
@@ -66,7 +79,8 @@ design/
 
 ## 検証方法（スクリーンショット）
 
-768px / 1280px は直接撮影できる:
+通常は `scripts/shots.sh <対象html> [出力dir] [高さ]` を使う（3幅を一括撮影）。
+以下は仕組みの説明。768px / 1280px は直接撮影できる:
 
 ```bash
 /opt/pw-browsers/chromium --headless=new --disable-gpu --no-sandbox \

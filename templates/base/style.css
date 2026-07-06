@@ -198,6 +198,44 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--color-text-muted);
 }
 
+/* ---------- hero バリアント（カタログ: templates/base/variants.md） ---------- */
+
+/* hero--centered: メディアなし・中央寄せ。メッセージ主導の業種向け */
+.hero--centered .hero__inner {
+  grid-template-columns: 1fr;
+  max-width: 50rem;
+  text-align: center;
+}
+
+.hero--centered .hero__actions { justify-content: center; }
+
+/* hero--overlay: 写真全面＋暗幕。飲食・美容など情緒訴求の業種向け。
+   写真は <section style="--hero-image:url(...)"> で差す。未指定時はグラデーション */
+.hero--overlay {
+  background:
+    linear-gradient(var(--color-scrim), var(--color-scrim)),
+    var(--hero-image, linear-gradient(135deg, var(--color-primary-strong), var(--color-primary)));
+  background-size: cover;
+  background-position: center;
+  color: var(--color-on-dark);
+}
+
+.hero--overlay .hero__inner {
+  grid-template-columns: 1fr;
+  max-width: 46rem;
+  text-align: center;
+  justify-items: center;
+}
+
+.hero--overlay .hero__actions { justify-content: center; }
+
+.hero--overlay .hero__lead,
+.hero--overlay .hero__note {
+  color: color-mix(in srgb, var(--color-on-dark) 86%, transparent);
+}
+
+.hero--overlay .button--secondary { color: var(--color-on-dark); }
+
 /* ---------- features ---------- */
 .features__grid { display: grid; gap: var(--space-6); }
 
@@ -235,6 +273,80 @@ img { max-width: 100%; height: auto; display: block; }
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
+
+/* ---------- features バリアントB: menu-list（品書き・料金リスト） ----------
+   飲食のお品書き・サロンや士業の料金メニューに。features/pricing双方で使える */
+.menu-list {
+  max-width: 40rem;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.menu-list__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.menu-list__name { font-weight: 700; }
+
+.menu-list__name small {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.menu-list__leader {
+  flex: 1;
+  min-width: var(--space-8);
+  border-bottom: 2px dotted var(--color-border);
+}
+
+.menu-list__price {
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* ---------- features バリアントC: steps（手順・流れ） ----------
+   士業の「ご相談の流れ」など、順序のあるプロセス提示に */
+.steps {
+  display: grid;
+  gap: var(--space-6);
+  counter-reset: step;
+}
+
+@media (min-width: 768px) {
+  .steps { grid-template-columns: repeat(3, 1fr); }
+}
+
+.step {
+  counter-increment: step;
+  padding: var(--space-6);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.step::before {
+  content: "STEP " counter(step);
+  display: block;
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.step__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.step__text { font-size: var(--text-sm); color: var(--color-text-muted); }
 
 /* ---------- proof: バリアントA（事例・声カード） ---------- */
 .proof__grid { display: grid; gap: var(--space-6); }
@@ -366,6 +478,40 @@ img { max-width: 100%; height: auto; display: block; }
   left: 0;
   color: var(--color-primary);
   font-weight: 700;
+}
+
+/* ---------- pricing バリアントB: price-list（行形式の料金表） ----------
+   プラン比較ではなく個別料金の列挙が適する業種（士業・サロン等）に */
+.price-list {
+  max-width: 46rem;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.price-row__name { flex: 1 1 12em; font-weight: 700; }
+
+.price-row__amount {
+  font-weight: 700;
+  color: var(--color-primary-strong);
+  white-space: nowrap;
+}
+
+.price-row__note {
+  flex-basis: 100%;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
 }
 
 /* ---------- access ---------- */
@@ -503,6 +649,16 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .cta-band .button--secondary { color: var(--color-on-primary); }
+
+/* cta-band--light: 地色ベースの控えめなCTA。中間CTAや落ち着いたトーンの業種に */
+.cta-band--light {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-block: 1px solid var(--color-border);
+}
+
+.cta-band--light .cta-band__lead { color: var(--color-text-muted); opacity: 1; }
+.cta-band--light .button--secondary { color: var(--color-primary); }
 
 /* ---------- footer ---------- */
 .site-footer {

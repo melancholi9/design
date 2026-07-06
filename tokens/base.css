@@ -24,6 +24,8 @@
   --color-text-muted: #64748b;     /* 補足・キャプション */
   --color-border: #e2e8f0;         /* 罫線・カード枠 */
   --color-footer-bg: #1e293b;      /* フッター背景 */
+  --color-scrim: rgb(15 23 42 / 55%); /* 写真の上に敷く暗幕（hero--overlay用） */
+  --color-on-dark: #ffffff;        /* 暗幕・写真の上に置く文字色 */
 
   /* ---- Typography ----
      v1は外部Webフォント非依存。Noto Sans JP等を使う場合は

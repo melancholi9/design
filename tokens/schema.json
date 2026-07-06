@@ -27,7 +27,9 @@
         "--color-text": { "type": "color", "default": "#1e293b", "overridable": true, "role": "本文" },
         "--color-text-muted": { "type": "color", "default": "#64748b", "overridable": true, "role": "補足・キャプション" },
         "--color-border": { "type": "color", "default": "#e2e8f0", "overridable": true, "role": "罫線・カード枠" },
-        "--color-footer-bg": { "type": "color", "default": "#1e293b", "overridable": true, "role": "フッター背景" }
+        "--color-footer-bg": { "type": "color", "default": "#1e293b", "overridable": true, "role": "フッター背景" },
+        "--color-scrim": { "type": "color", "default": "rgb(15 23 42 / 55%)", "overridable": true, "role": "写真上の暗幕（hero--overlay）。文字コントラスト確保用" },
+        "--color-on-dark": { "type": "color", "default": "#ffffff", "overridable": true, "role": "暗幕・写真上の文字色" }
       }
     },
     "typography": {

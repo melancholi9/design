@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "description": "共通デザイントークンのマニフェスト。業種プロファイル(overrides.css)で上書きしてよいトークンを overridable で示す。値の実体は tokens/base.css。",
+  "breakpoints": {
+    "note": "CSS変数はメディアクエリに使えないため規約値として固定（CLAUDE.md参照）",
+    "tablet": "768px",
+    "twoColumn": "900px",
+    "max": "1280px"
+  },
+  "groups": {
+    "color-brand": {
+      "description": "業種の印象を決める中核。業種プロファイルで必ず検討する",
+      "tokens": {
+        "--color-primary": { "type": "color", "default": "#2563eb", "overridable": true, "role": "主要ブランド色（リンク・強調・アイコン）" },
+        "--color-primary-strong": { "type": "color", "default": "#1e40af", "overridable": true, "role": "primaryの濃色（hover・ロゴ）" },
+        "--color-primary-soft": { "type": "color", "default": "#dbeafe", "overridable": true, "role": "primaryの淡色（背景ティント）" },
+        "--color-accent": { "type": "color", "default": "#f59e0b", "overridable": true, "role": "CTAボタン専用色" },
+        "--color-on-primary": { "type": "color", "default": "#ffffff", "overridable": true, "role": "primary地の文字色。コントラスト4.5:1必須" },
+        "--color-on-accent": { "type": "color", "default": "#1f2937", "overridable": true, "role": "accent地の文字色。コントラスト4.5:1必須" }
+      }
+    },
+    "color-neutral": {
+      "description": "紙面の地の色。業種で微調整可（大きく変えるのは飲食などダークトーン業種のみ）",
+      "tokens": {
+        "--color-bg": { "type": "color", "default": "#ffffff", "overridable": true, "role": "ページ背景" },
+        "--color-surface": { "type": "color", "default": "#f8fafc", "overridable": true, "role": "交互セクション・カード淡背景" },
+        "--color-text": { "type": "color", "default": "#1e293b", "overridable": true, "role": "本文" },
+        "--color-text-muted": { "type": "color", "default": "#64748b", "overridable": true, "role": "補足・キャプション" },
+        "--color-border": { "type": "color", "default": "#e2e8f0", "overridable": true, "role": "罫線・カード枠" },
+        "--color-footer-bg": { "type": "color", "default": "#1e293b", "overridable": true, "role": "フッター背景" }
+      }
+    },
+    "typography": {
+      "description": "書体と文字スケール。Webフォント導入時はプロファイル側で読み込みを指定",
+      "tokens": {
+        "--font-body": { "type": "font-stack", "overridable": true, "role": "本文書体" },
+        "--font-heading": { "type": "font-stack", "overridable": true, "role": "見出し書体（明朝系への差し替えなど）" },
+        "--text-xs": { "type": "length", "overridable": false, "role": "文字スケール（全業種共通）" },
+        "--text-sm": { "type": "length", "overridable": false, "role": "文字スケール（全業種共通）" },
+        "--text-md": { "type": "length", "overridable": false, "role": "文字スケール（全業種共通）" },
+        "--text-lg": { "type": "length", "overridable": false, "role": "文字スケール（全業種共通）" },
+        "--text-xl": { "type": "length", "overridable": false, "role": "文字スケール（全業種共通）" },
+        "--text-2xl": { "type": "length", "overridable": false, "role": "文字スケール（全業種共通）" },
+        "--text-3xl": { "type": "length", "overridable": false, "role": "文字スケール（全業種共通）" },
+        "--leading-tight": { "type": "number", "overridable": true, "role": "見出し行送り" },
+        "--leading-body": { "type": "number", "overridable": true, "role": "本文行送り" }
+      }
+    },
+    "spacing": {
+      "description": "4pxスケール。リズムを揃えるため業種上書きは不可（section-pyのみ可）",
+      "tokens": {
+        "--space-1..20": { "type": "length", "overridable": false, "role": "余白スケール" },
+        "--section-py": { "type": "length", "overridable": true, "role": "セクション上下パディング（余白広めの業種は拡大可）" }
+      }
+    },
+    "shape": {
+      "description": "角丸。業種の「硬さ／柔らかさ」を最も安く変えられるレバー",
+      "tokens": {
+        "--radius-sm": { "type": "length", "default": "4px", "overridable": true, "role": "小要素" },
+        "--radius-md": { "type": "length", "default": "8px", "overridable": true, "role": "カード内要素・表" },
+        "--radius-lg": { "type": "length", "default": "16px", "overridable": true, "role": "カード・メディア" },
+        "--radius-full": { "type": "length", "default": "999px", "overridable": true, "role": "ボタン。角形業種は radius-md 等へ" }
+      }
+    },
+    "elevation": {
+      "tokens": {
+        "--shadow-sm": { "type": "shadow", "overridable": true, "role": "カード標準" },
+        "--shadow-md": { "type": "shadow", "overridable": true, "role": "強調カード" },
+        "--shadow-lg": { "type": "shadow", "overridable": true, "role": "モーダル級" }
+      }
+    },
+    "layout-motion": {
+      "tokens": {
+        "--container-max": { "type": "length", "default": "70rem", "overridable": false, "role": "コンテンツ最大幅" },
+        "--transition": { "type": "duration", "default": "160ms ease", "overridable": false, "role": "標準トランジション" }
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+/* =========================================================
+   tokens/base.css — 共通デザイントークン（全業種の既定値）
+
+   業種プロファイルは industries/<id>/overrides.css で
+   :root の変数を上書きするだけで着せ替える。
+   上書き可否・各トークンの役割は tokens/schema.json が正。
+
+   ブレークポイントはCSS変数をメディアクエリに使えないため
+   規約で固定: 768px / 900px / 1280px（CLAUDE.md参照）
+   ========================================================= */
+:root {
+  /* ---- Color: ブランド ---- */
+  --color-primary: #2563eb;        /* 主要ブランド色。リンク・強調・アイコン */
+  --color-primary-strong: #1e40af; /* primaryの濃色。hover・ロゴ・濃い見出し */
+  --color-primary-soft: #dbeafe;   /* primaryの淡色。背景ティント・アイコン地 */
+  --color-accent: #f59e0b;         /* CTAボタン専用のアクセント色 */
+  --color-on-primary: #ffffff;     /* primary地の上に置く文字色 */
+  --color-on-accent: #1f2937;      /* accent地の上に置く文字色（コントラスト4.5:1を維持） */
+
+  /* ---- Color: ニュートラル ---- */
+  --color-bg: #ffffff;             /* ページ背景 */
+  --color-surface: #f8fafc;        /* 交互セクション・カードの淡背景 */
+  --color-text: #1e293b;           /* 本文 */
+  --color-text-muted: #64748b;     /* 補足・キャプション */
+  --color-border: #e2e8f0;         /* 罫線・カード枠 */
+  --color-footer-bg: #1e293b;      /* フッター背景 */
+
+  /* ---- Typography ----
+     v1は外部Webフォント非依存。Noto Sans JP等を使う場合は
+     プロファイル側で読み込みを指定し、この変数を上書きする */
+  --font-body: "Helvetica Neue", arial, "Hiragino Kaku Gothic ProN",
+               "Hiragino Sans", "BIZ UDPGothic", meiryo, sans-serif;
+  --font-heading: var(--font-body);
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.4rem + 2.4vw, 2.75rem);
+
+  --leading-tight: 1.35;  /* 見出し */
+  --leading-body: 1.8;    /* 和文本文 */
+
+  /* ---- Spacing（4pxスケール） ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  --section-py: clamp(3.5rem, 8vw, 6rem); /* セクションの上下パディング */
+
+  /* ---- Shape ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 999px; /* ピル型ボタン。角形にしたい業種は radius-md 等へ上書き */
+
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 6%), 0 1px 3px rgb(15 23 42 / 8%);
+  --shadow-md: 0 4px 6px rgb(15 23 42 / 5%), 0 10px 24px rgb(15 23 42 / 10%);
+  --shadow-lg: 0 24px 48px rgb(15 23 42 / 16%);
+
+  /* ---- Layout / Motion ---- */
+  --container-max: 70rem; /* 1120px */
+  --transition: 160ms ease;
+}
